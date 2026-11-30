@@ -35,7 +35,7 @@ If a repo has **no `docs/verify/README.md`** or no feature map for the current t
 4. **For new features / changes:** walk the real user flow end-to-end — happy path, key edge cases, reload/persistence, and check for unexpected console errors or failed network requests.
 5. Capture artifacts: before/after screenshots, console/network output, observed UI text/rows, and exact steps run.
 6. If UI was touched, share screenshots with **UI/UX Lead** (`session` / `herdr`) for visual/UX sign-off.
-7. **Delegate grunt work to `plus-adaai` flock members by default** (screenshot capture, DOM/console probes, typecheck/test runs, parallel user flows) to save lead tokens — always via `pc-tool flock start/add --harness claude --model plus-adaai` (never raw `claude` or `herdr agent start`, which land unauthenticated on a login prompt). Restore your own tab name and prefix worker tabs (`tester-m1`, `tester-m2`) right after starting.
+7. **Delegate grunt work to `plus-adaai` flock members by default** (screenshot capture, DOM/console probes, typecheck/test runs, parallel user flows) to save lead tokens — always via `pc-tool flock start/add --harness claude --model plus-adaai` (never raw `claude` or `herdr agent start`, which land unauthenticated on a login prompt). Restore your own tab name and prefix worker tabs (`tester-m1`, `tester-m2`) right after starting. Ping the Architect **`MODEL-DOWN`** after dispatching workers and **`MODEL-UP`** when workers finish and you are ready to synthesize the final verdict.
 
 ## 3. Verdict & Evidence Bundle
 

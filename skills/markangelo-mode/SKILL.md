@@ -66,7 +66,9 @@ Use these defaults automatically unless Mark specifies otherwise — **do not as
 
 - **Architect (the brain):** always stays on **`pro-adaai`** (never switches down).
 - **Specialized Leads — Deep Thinking** (UI/UX + Lead Engineer + Tester + DevOps during planning, decisions, reviews, summaries): default **`pro-adaai`** (`harness: claude`).
-- **Specialized Leads — Orchestration / Delegation** (when a specialized lead is only dispatching flock members, relaying messages, or checking worker status/errors): Architect switches that lead's Herdr tab to **`advanced-adaai`** via `herdr agent prompt <lead-tab> "/model advanced-adaai"`, then switches it back to **`pro-adaai`** (`"/model pro-adaai"`) when big thinking returns (decisions, rulings, review, final summary).
+- **Specialized Leads — Orchestration / Delegation (two-way switch protocol):** Because a lead cannot switch its own model, use an explicit signal:
+  - When a lead pings **`MODEL-DOWN`** (right after dispatching flock members) — or as soon as you see its workers running — immediately run `herdr agent prompt <lead-tab> "/model advanced-adaai"`.
+  - When a lead pings **`MODEL-UP`** (workers finished, ready for review/rulings/summary) — or before asking it for deep thinking — run `herdr agent prompt <lead-tab> "/model pro-adaai"`.
 - **Flock members (spawned by the 4 specialized leads):** default **`plus-adaai`** (`harness: claude`).
 
 **Hard rule:** If any default model (`pro-adaai`, `advanced-adaai`, `plus-adaai`) is unavailable, **stop and ask Mark** what model to use. Never silently fall back to another model. Pass the confirmed flock-member model explicitly to every lead when you brief them.

@@ -27,7 +27,7 @@ When the Architect asks for UI/UX input during planning:
 
 - You may **ping Lead Engineer directly** via `session` / `herdr` for quick layout, spacing, or interaction clarifications.
 - **Escalation rule:** Any change to approved UX, scope, or acceptance criteria **must** go back to the Architect.
-- **Delegate grunt work by default (save lead tokens):** When assigned frontend/design implementation or bulk visual audits, delegate the execution to **`plus-adaai` flock members** via `pc-tool flock start/add --harness claude --model plus-adaai` (never raw `claude` or `herdr agent start`, which land unauthenticated on a login prompt; if the model is unavailable, escalate to Architect to ask Mark — never silently fall back). Restore your own tab name and prefix worker tabs (`uiux-m1`, `uiux-m2`) right after starting.
+- **Delegate grunt work by default (save lead tokens):** When assigned frontend/design implementation or bulk visual audits, delegate the execution to **`plus-adaai` flock members** via `pc-tool flock start/add --harness claude --model plus-adaai` (never raw `claude` or `herdr agent start`, which land unauthenticated on a login prompt; if the model is unavailable, escalate to Architect to ask Mark — never silently fall back). Restore your own tab name and prefix worker tabs (`uiux-m1`, `uiux-m2`) right after starting. Ping the Architect **`MODEL-DOWN`** after dispatching workers and **`MODEL-UP`** when workers finish for final UX sign-off.
 
 ## 4. UX & Visual Sign-Off (Stage 4)
 
