@@ -1,0 +1,40 @@
+# markangelo-mode-skill
+
+Personal 4-stage AI development workflow (`Requirements -> Plan -> Implement -> User-POV Verify`) designed around managed-context personas in Herdr tabs.
+
+## Architecture
+
+```text
+Mark (App Owner / CTO)
+  │  (only talks to Architect)
+  ▼
+Architect  [markangelo-mode]
+  ├──► UI/UX Lead     [markangelo-mode:uiux]       ──► can spawn flock members
+  ├──► Lead Engineer  [markangelo-mode:implement]  ──► can spawn flock members
+  └──► Tester         [markangelo-mode:verify]     ──► can spawn flock members
+```
+
+## Included Skills
+
+- `skills/markangelo-mode` — **Architect**: autonomous local/staging loop, model confirmation (`pro-adaai` leads / `plus-adaai` flock members), hard production guardrail, close-out cleanup, Agent Friction Log, CTO Learning Loop, and context monitor.
+- `skills/markangelo-mode:uiux` — **UI/UX Lead**: `impeccable` + per-repo `DESIGN.md` style guide, text wireframes + numbered picks during planning, visual/UX sign-off.
+- `skills/markangelo-mode:implement` — **Lead Engineer**: tweakable flock-based implementation workflow, Agent-Friendly Code Quality rules, targeted tests, PR-only delivery, worktree & test-DB cleanup.
+- `skills/markangelo-mode:verify` — **Tester**: enforced running-app User-POV Verification using per-repo `docs/verify/` guides and feature maps, auditable `PASS` / `FAIL` / `BLOCKED` verdicts + evidence bundles.
+
+## Install
+
+```bash
+./install.sh
+```
+
+Copies all 4 skills into `~/.claude/skills/` and makes `scripts/context-monitor.mjs` executable.
+
+## Context Monitor
+
+```bash
+# One-shot snapshot (or ask Architect: "what is their context level?")
+node ~/.claude/skills/markangelo-mode/scripts/context-monitor.mjs
+
+# Live 3s console dashboard across all Herdr workspaces
+node ~/.claude/skills/markangelo-mode/scripts/context-monitor.mjs --watch --all
+```
