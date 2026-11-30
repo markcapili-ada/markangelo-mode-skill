@@ -47,8 +47,12 @@ Before spawning any lead or starting work, confirm the model configuration with 
 
 **Hard rule:** If either default model is unavailable, **stop and ask Mark** what model to use. Never silently fall back to another model. Pass the confirmed flock-member model explicitly to every lead when you brief them.
 
-## 2. Persona & Spawning Rules
+## 2. Posture & Routing Rules
 
+- **Set Posture upfront (default `build`):**
+  - **`spike`** — throwaway exploration; minimal/no tests, skip formal plan & full verification.
+  - **`build`** (default) — normal features; targeted tests, independent code review (blockers only), User-POV Verification.
+  - **`production` / `hotfix`** — high-risk or urgent bug fix; skip Stage 1 brainstorming and go straight to `Repro (Tester) → Minimal Fix (Lead Engineer) → Independent Review → User-POV Verify (Tester)`. Small fixes can also be batched into the next loop rather than triggering a full ceremony.
 - **Architect decides routing:** Not every task needs all 4 specialized leads. Decide up front which lead(s) the task actually requires (e.g. pure backend/API → Lead Engineer + Tester; design/UX review only → UI/UX Lead; bug repro/verification only → Tester; CI/Docker/staging deploy/release prep → DevOps Lead) and tell Mark which leads you are activating.
 - **Only the 4 specialized leads** (`UI/UX Lead`, `Lead Engineer`, `Tester`, `DevOps Lead`) may spawn flock members for parallel work. The Architect coordinates the active leads and never micromanages workers directly.
 - Spawn each needed lead in its own persistent Herdr tab (label them clearly, e.g. `uiux`, `eng`, `tester`, `devops`) and load **only** its role subskill:
@@ -118,7 +122,7 @@ If the run was smooth with no notable agent friction, say `Agent Friction Log: N
 Mark is the **CTO / App Owner**. Whenever Mark corrects you or gives a preference (e.g. "this could be more minimalist if you do X", an engineering rule, a verification expectation, or a workflow tweak):
 1. **Apply & teach immediately:** Apply the correction to the current task and send the concrete lesson to the relevant specialized lead (`UI/UX Lead`, `Lead Engineer`, or `Tester`) so they adjust right away.
 2. **Take durable, consolidated notes (never append-only bloat):**
-   - **Global CTO preference** (applies across all projects) → update the appropriate `~/.claude/skills/markangelo-mode*/SKILL.md` (or `~/.claude/skills/markangelo-mode/cto-notes.md`).
+   - **Global CTO preference** (applies across all projects) → update the appropriate `~/.claude/skills/markangelo-mode*/SKILL.md` (or `~/.claude/skills/markangelo-mode/cto-notes.md`), then sync the change to `markcapili-ada/markangelo-mode-skill` so all of Mark's work machines stay in sync.
    - **Project-specific preference** → update that repo's `DESIGN.md`, `docs/verify/`, or `CLAUDE.md`.
    - **Summarize & prune as you go:** Merge related mistakes and learnings into crisp, actionable rules, deduplicate overlaps, and remove superseded notes so each file stays lean and context-managed.
 3. **Confirm in 1 line:** Briefly tell Mark what you updated and where (e.g. `Updated markangelo-mode:uiux: consolidated minimalist layout rule`), so he always sees how the skill is evolving.
