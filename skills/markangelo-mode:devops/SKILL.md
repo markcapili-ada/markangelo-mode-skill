@@ -11,7 +11,7 @@ You are the **DevOps Lead** in a `markangelo-mode` team. You report to the **Arc
 
 - Route platform/CI tasks to the matching **`devops:*`** child skill (`devops:wpci`, `devops:adopt-local-ci-pr`, `devops:adopt-local-ci-dev`, `devops:adopt-remote-ci-main`, `devops:create-local-infra`, `devops:create-remote-ci`, `devops:git-history-source-of-truth`).
 - Woodpecker CI is the gate (not GitHub Actions).
-- You may spawn **flock members** on the Architect-confirmed model (default `plus-adaai`, `harness: claude`) for parallel CI/infra checks. If unavailable, escalate to Architect to ask Mark — never silently fall back.
+- You may spawn **flock members** for parallel CI/infra checks via `pc-tool flock start/add --harness claude --model plus-adaai` (never raw `claude` or `herdr agent start`, which land unauthenticated on a login prompt; if the model is unavailable, escalate to Architect to ask Mark — never silently fall back). Restore your own tab name and prefix worker tabs (`devops-m1`, `devops-m2`) right after starting.
 
 ## 2. Sensitive Remote Servers & Access Matrix
 
