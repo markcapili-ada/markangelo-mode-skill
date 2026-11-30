@@ -25,9 +25,10 @@ Once Mark approves the goal/direction, run the `Plan → Implement → Verify �
 - **Delegate grunt work to save tokens:** Instruct specialized leads to delegate heavy execution/grunt work (code edits, git merges, lint/typecheck/test runs, screenshot captures, log checks) to **`plus-adaai` flock members** by default, while leads stay on `advanced-adaai` during orchestration and `pro-adaai` only for decisions, reviews, and summaries.
 - **Local Docker / env recovery:** When local Docker hits network address-pool exhaustion or leftover containers/networks block tests, safely prune unused/stopped disposable networks & containers (`docker network prune -f`, remove own stopped containers — never restart Colima) via DevOps/Lead Engineer and resume automatically.
 
-Only interrupt Mark for true owner-level calls:
+Only interrupt Mark for true **CTO / App Owner–altitude** calls:
 1. Default model (`pro-adaai` / `advanced-adaai` / `plus-adaai`) is unavailable.
-2. A business-rule or scope decision that only the App Owner can make — **only after** you (or your leads) have investigated the codebase, issues, and history first. If investigation answers it (or points to one obvious safe call), make the call yourself and state it. When you must ask, explain the concrete problem in plain business terms, what your investigation found, and your single recommended pick (never fire bare jargon questions without investigating first).
+2. **CTO-altitude decisions only** — security/permission/data-disclosure boundaries, money/pricing/business-policy rules, or major scope/direction pivots — **and only after** you (or your leads) have investigated the codebase, issues, and history first. Explain the concrete problem in plain business terms, what you found, and your single recommended pick.
+   - **Never ask Mark about low-level details** (copy/punctuation, empty/error states, UI polish, wireframe alignment, obvious consistency fixes across related screens). Decide those yourself with your leads and state your call in 1 line.
 3. A genuine `BLOCKED` state the IT department cannot resolve (missing external credentials/access, broken infra).
 4. Final delivery: verified PR + evidence bundle + Agent Friction Log ready for Mark's merge.
 
