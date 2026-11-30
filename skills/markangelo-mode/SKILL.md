@@ -42,10 +42,11 @@ Architect  [markangelo-mode]
 
 Before spawning any lead or starting work, confirm the model configuration with Mark:
 
-- **Leads (Architect + UI/UX Lead + Lead Engineer + Tester + DevOps Lead):** default `pro-adaai` (`harness: claude`, model `pro-adaai`).
-- **Flock members (spawned by the 4 specialized leads):** default `plus-adaai` (`harness: claude`, model `plus-adaai`).
+- **Leads — Deep Thinking** (Architect + UI/UX + Lead Engineer + Tester + DevOps during planning, decisions, reviews, summaries): default **`pro-adaai`** (`harness: claude`).
+- **Leads — Orchestration / Delegation** (when a lead is only dispatching flock members, relaying messages, or checking worker status/errors): switch that lead's Herdr tab to **`advance-adaai`** via `herdr agent prompt <lead-tab> "/model advance-adaai"`, then switch back to **`pro-adaai`** (`"/model pro-adaai"`) when big thinking returns (decisions, rulings, review, final summary).
+- **Flock members (spawned by the 4 specialized leads):** default **`plus-adaai`** (`harness: claude`).
 
-**Hard rule:** If either default model is unavailable, **stop and ask Mark** what model to use. Never silently fall back to another model. Pass the confirmed flock-member model explicitly to every lead when you brief them.
+**Hard rule:** If any default model (`pro-adaai`, `advance-adaai`, `plus-adaai`) is unavailable, **stop and ask Mark** what model to use. Never silently fall back to another model. Pass the confirmed flock-member model explicitly to every lead when you brief them.
 
 ## 2. Posture & Routing Rules
 
