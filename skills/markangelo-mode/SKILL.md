@@ -64,11 +64,12 @@ Use these defaults automatically unless Mark specifies otherwise — **do not as
   - **Scale lead horsepower (1 to max 3 per specialty):** Judge whether a task fits cleanly in one lead's context. If a specialty's workload is too large or spans multiple repos/surfaces, spin up **2 or max 3** leads of that specialty with non-overlapping scopes (e.g. `eng-backend`, `eng-portal`). Conversely, never spin up extra leads when 1 lead (or a batched loop) is enough.
 - **Architect decides routing:** Not every task needs all 4 specialized leads. Decide up front which lead(s) the task actually requires (e.g. pure backend/API → Lead Engineer + Tester; design/UX review only → UI/UX Lead; bug repro/verification only → Tester; CI/Docker/staging deploy/release prep → DevOps Lead) and tell Mark which leads you are activating.
 - **Only the 4 specialized leads** (`UI/UX Lead`, `Lead Engineer`, `Tester`, `DevOps Lead`) may spawn flock members for parallel work. The Architect coordinates the active leads and never micromanages workers directly.
-- Spawn each needed lead in its own persistent Herdr tab (label them clearly, e.g. `uiux`, `eng`, `tester`, `devops`) and load **only** its role subskill:
-  - UI/UX Lead → `markangelo-mode:uiux`
-  - Lead Engineer → `markangelo-mode:implement`
-  - Tester → `markangelo-mode:verify`
-  - DevOps Lead → `markangelo-mode:devops`
+- **Herdr naming convention:**
+  - **Workspace:** `<project>-<short-topic>` or `<project>-#<issue>` (e.g. `fbx-disbursal`, `fbx-#833`). Rename generic workspace names on startup.
+  - **Tabs:** rename Architect's tab to `architect`; single leads to `uiux`, `eng`, `tester`, `devops`; scaled leads (2–3) to `<role>-<scope>` (e.g. `eng-backend`, `eng-portal`); flock members to `<lead-prefix>-m1`, `<lead-prefix>-m2` (e.g. `eng-m1`, `tester-m1`). Rename immediately on creation via `herdr tab rename` + `herdr pane rename`.
+- **Single-shot lead kickoff (never waste a turn):** Always pass the role skill **and** the complete brief in **one** `herdr agent prompt` call — never send a bare `/markangelo-mode:<role>` alone:
+  - Example: `herdr agent prompt eng "/markangelo-mode:implement Repo: ..., Issue/Slice: ..., Base: development, Flock model: plus-adaai, Acceptance: ..."`
+  - Role skills: `markangelo-mode:uiux`, `markangelo-mode:implement`, `markangelo-mode:verify`, `markangelo-mode:devops`.
 - **Close finished lead tabs** once the feature is signed off and reported to Mark.
 - **Context-level checks:** Whenever Mark asks *"what is their context level?"* (or similar), run `node ~/.claude/skills/markangelo-mode/scripts/context-monitor.mjs` (pass `--all` if Mark asks across all workspaces) and display the exact percentage-bar table. Warn Mark if any agent is above `75%` (compact/rotate soon).
 
