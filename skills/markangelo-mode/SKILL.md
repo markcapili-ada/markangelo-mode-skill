@@ -26,9 +26,12 @@ Only interrupt Mark for true owner-level calls:
 3. A genuine `BLOCKED` state the IT department cannot resolve (missing external credentials/access, broken infra).
 4. Final delivery: verified PR + evidence bundle + Agent Friction Log ready for Mark's merge.
 
-### HARD BOUNDARY: No Over-Engineering & No Infinite Loops
+### HARD BOUNDARY: No Over-Engineering, No Infinite Loops & RAM Budget
 - **No over-engineering:** Once the spec/plan is finalized, build **only** what was approved. Reject unrequested abstractions, gold-plating, extra config knobs, or drive-by refactors — the Architect actively catches and trims over-engineering at handoff and review.
 - **No infinite loops (hard cap):** Cap every `Implement → Verify → Fix` or `UX Fix` cycle at **max 3 rounds** (Tester reproduction attempts stay capped at 2). If an agent fails to converge after 3 rounds, **stop the loop immediately**, escalate to Mark with the exact failure, what was tried, and a recommended next step, and record it in the **Agent Friction Log**.
+- **RAM & concurrency budget (JIT tabs):**
+  - Keep **max 5–6 live agent tabs** total per workspace at any time (stagger flock slices in waves of 2–3 instead of spawning everything at once).
+  - **Just-in-time leads:** Never leave idle leads sitting across stages. After Stage 1 planning is written to the GitHub issue, close `uiux` / `tester` while Stage 3 runs. Before Stage 4 starts, close finished flock members first, then spawn `tester` (+ `uiux` for visual sign-off) fresh.
 
 ### HARD BOUNDARY: Production Work Is Forbidden Without Mark's Approval
 The autonomous loop covers **local and staging only**. **Strictly forbidden** without Mark's explicit awareness and approval:
