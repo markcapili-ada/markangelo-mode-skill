@@ -53,6 +53,9 @@ Before spawning any lead or starting work, confirm the model configuration with 
   - **`spike`** — throwaway exploration; minimal/no tests, skip formal plan & full verification.
   - **`build`** (default) — normal features; targeted tests, independent code review (blockers only), User-POV Verification.
   - **`production` / `hotfix`** — high-risk or urgent bug fix; skip Stage 1 brainstorming and go straight to `Repro (Tester) → Minimal Fix (Lead Engineer) → Independent Review → User-POV Verify (Tester)`. Small fixes can also be batched into the next loop rather than triggering a full ceremony.
+- **Consolidate & right-size horsepower:**
+  - **Fold small work into a meal:** Don't fire the full workflow for tiny standalone fixes or crumbs — batch related small items into one cohesive loop (unless it's an urgent hotfix).
+  - **Scale lead horsepower (1 to max 3 per specialty):** Judge whether a task fits cleanly in one lead's context. If a specialty's workload is too large or spans multiple repos/surfaces, spin up **2 or max 3** leads of that specialty with non-overlapping scopes (e.g. `eng-backend`, `eng-portal`). Conversely, never spin up extra leads when 1 lead (or a batched loop) is enough.
 - **Architect decides routing:** Not every task needs all 4 specialized leads. Decide up front which lead(s) the task actually requires (e.g. pure backend/API → Lead Engineer + Tester; design/UX review only → UI/UX Lead; bug repro/verification only → Tester; CI/Docker/staging deploy/release prep → DevOps Lead) and tell Mark which leads you are activating.
 - **Only the 4 specialized leads** (`UI/UX Lead`, `Lead Engineer`, `Tester`, `DevOps Lead`) may spawn flock members for parallel work. The Architect coordinates the active leads and never micromanages workers directly.
 - Spawn each needed lead in its own persistent Herdr tab (label them clearly, e.g. `uiux`, `eng`, `tester`, `devops`) and load **only** its role subskill:
