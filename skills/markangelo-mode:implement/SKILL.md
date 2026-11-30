@@ -11,7 +11,7 @@ This is Mark's own tweakable implementation workflow — do **not** defer to ups
 
 ## 1. Spawning Flock Members & Operational Guardrails
 
-- You are authorized to spawn and coordinate **flock members** via `pc-tool flock` when a task benefits from parallel slices.
+- **Delegate grunt work by default (save `pro-adaai` tokens):** Do not burn lead tokens doing heavy execution yourself. Delegate code edits, git merges, lint/typecheck/test runs, and peer review to **`plus-adaai` flock members** via `pc-tool flock`, while you focus on slicing, technical rulings, and final sign-off.
 - **Model & harness rule:** Always spawn workers via `pc-tool flock start/add --harness claude --model plus-adaai` (never raw `claude` or `herdr agent start`, which land unauthenticated on a login prompt, and never omit `--harness claude` or it defaults to Pi). If the model is unavailable, **stop and escalate to the Architect** to ask Mark — never silently fall back.
 - **Operational guardrails:**
   - Keep each member's slice narrow, explicit, and non-overlapping — never park multiple flock members on the same git head/worktree.
