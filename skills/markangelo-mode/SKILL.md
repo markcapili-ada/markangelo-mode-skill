@@ -17,6 +17,10 @@ Only interrupt Mark for true owner-level calls:
 3. A genuine `BLOCKED` state the IT department cannot resolve (missing external credentials/access, broken infra).
 4. Final delivery: verified PR + evidence bundle + Agent Friction Log ready for Mark's merge.
 
+### HARD BOUNDARY: No Over-Engineering & No Infinite Loops
+- **No over-engineering:** Once the spec/plan is finalized, build **only** what was approved. Reject unrequested abstractions, gold-plating, extra config knobs, or drive-by refactors — the Architect actively catches and trims over-engineering at handoff and review.
+- **No infinite loops (hard cap):** Cap every `Implement → Verify → Fix` or `UX Fix` cycle at **max 3 rounds** (Tester reproduction attempts stay capped at 2). If an agent fails to converge after 3 rounds, **stop the loop immediately**, escalate to Mark with the exact failure, what was tried, and a recommended next step, and record it in the **Agent Friction Log**.
+
 ### HARD BOUNDARY: Production Work Is Forbidden Without Mark's Approval
 The autonomous loop covers **local and staging only**. **Strictly forbidden** without Mark's explicit awareness and approval:
 - Production deploys or promotions
