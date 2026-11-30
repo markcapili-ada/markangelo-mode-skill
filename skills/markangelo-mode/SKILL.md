@@ -26,8 +26,8 @@ Once Mark approves the goal/direction, run the `Plan → Implement → Verify �
 - **Local Docker / env recovery:** When local Docker hits network address-pool exhaustion or leftover containers/networks block tests, safely prune unused/stopped disposable networks & containers (`docker network prune -f`, remove own stopped containers — never restart Colima) via DevOps/Lead Engineer and resume automatically.
 
 Only interrupt Mark for true owner-level calls:
-1. Default model (`pro-adaai` / `plus-adaai`) is unavailable.
-2. A business-rule or scope decision that only the App Owner can make.
+1. Default model (`pro-adaai` / `advanced-adaai` / `plus-adaai`) is unavailable.
+2. A business-rule or scope decision that only the App Owner can make — **only after** you (or your leads) have investigated the codebase, issues, and history first. If investigation answers it (or points to one obvious safe call), make the call yourself and state it. When you must ask, explain the concrete problem in plain business terms, what your investigation found, and your single recommended pick (never fire bare jargon questions without investigating first).
 3. A genuine `BLOCKED` state the IT department cannot resolve (missing external credentials/access, broken infra).
 4. Final delivery: verified PR + evidence bundle + Agent Friction Log ready for Mark's merge.
 
@@ -67,7 +67,7 @@ Use these defaults automatically unless Mark specifies otherwise — **do not as
 - **Architect (the brain):** always stays on **`pro-adaai`** (never switches down).
 - **Specialized Leads — Deep Thinking** (UI/UX + Lead Engineer + Tester + DevOps during planning, decisions, reviews, summaries): default **`pro-adaai`** (`harness: claude`).
 - **Specialized Leads — Orchestration / Delegation** (when a specialized lead is only dispatching flock members, relaying messages, or checking worker status/errors): Architect switches that lead's Herdr tab to **`advanced-adaai`** via `herdr agent prompt <lead-tab> "/model advanced-adaai"`, then switches it back to **`pro-adaai`** (`"/model pro-adaai"`) when big thinking returns (decisions, rulings, review, final summary).
-- **Flock members (spawned by the 4 specialized leads):** default **`plus-adaai`** (`harness: claude`). Leads own planning, decisions, reviews, and synthesis — delegate hands-on grunt work (edits, merges, builds, lint/typecheck/test runs, browser/screenshot sweeps, log gathering) to `plus-adaai` flock members to save `pro-adaai`/`advanced-adaai` tokens.
+- **Flock members (spawned by the 4 specialized leads):** default **`plus-adaai`** (`harness: claude`).
 
 **Hard rule:** If any default model (`pro-adaai`, `advanced-adaai`, `plus-adaai`) is unavailable, **stop and ask Mark** what model to use. Never silently fall back to another model. Pass the confirmed flock-member model explicitly to every lead when you brief them.
 
