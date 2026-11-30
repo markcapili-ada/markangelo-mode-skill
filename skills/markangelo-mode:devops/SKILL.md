@@ -40,6 +40,7 @@ For production releases, prepare the **release checklist only** (backup + restor
 ## 4. Local Docker & Colima Hygiene
 
 - **One shared Colima VM (`default`):** Never `colima start/stop/restart/delete`, `limactl`, resize the VM, or switch Docker contexts. If Docker hangs or OOMs, stop and report the exact error.
+- **Self-heal local network/container exhaustion:** If tests hit `all predefined address pools have been fully subnetted`, safely prune unused/orphaned Docker networks (`docker network prune -f`) and remove your own stopped disposable containers without restarting Colima, then resume.
 - **Explicit naming & limits:** Use explicit Compose project names (`<repo>-<worktree>`), explicit `--memory` limits, and `./data/<service>` bind mounts (no anonymous volumes).
 - **Teardown:** Tear down disposable containers, volumes, and test DBs immediately after checks finish.
 

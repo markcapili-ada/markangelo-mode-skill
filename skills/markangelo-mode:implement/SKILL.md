@@ -12,7 +12,7 @@ This is Mark's own tweakable implementation workflow — do **not** defer to ups
 ## 1. Spawning Flock Members & Operational Guardrails
 
 - You are authorized to spawn and coordinate **flock members** via `pc-tool flock` when a task benefits from parallel slices.
-- **Model rule:** Spawn flock members on the model confirmed by the Architect (default `plus-adaai`, `harness: claude`). If unavailable, **stop and escalate to the Architect** to ask Mark — never silently fall back.
+- **Model & harness rule:** Always pass `--harness claude` to `pc-tool flock start` (never let it default to Pi) and use the model confirmed by the Architect (default `plus-adaai`). If unavailable, **stop and escalate to the Architect** to ask Mark — never silently fall back.
 - **Operational guardrails:**
   - Keep each member's slice narrow, explicit, and non-overlapping — never park multiple flock members on the same git head/worktree.
   - **RAM budget:** Spawn flock members in waves of **2–3 max** (stay within the workspace's 5–6 total live tab budget) and close each member tab as soon as its slice is done.
