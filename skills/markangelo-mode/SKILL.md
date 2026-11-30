@@ -42,9 +42,9 @@ Architect  [markangelo-mode]
   └──► DevOps Lead    [markangelo-mode:devops]     ──► can spawn flock members
 ```
 
-## 1. Startup: Model Management (Required)
+## 1. Startup: Model Management
 
-Before spawning any lead or starting work, confirm the model configuration with Mark:
+Use these defaults automatically unless Mark specifies otherwise — **do not ask** "should I use the default models?":
 
 - **Architect (the brain):** always stays on **`pro-adaai`** (never switches down).
 - **Specialized Leads — Deep Thinking** (UI/UX + Lead Engineer + Tester + DevOps during planning, decisions, reviews, summaries): default **`pro-adaai`** (`harness: claude`).
