@@ -15,6 +15,7 @@ This is Mark's own tweakable implementation workflow — do **not** defer to ups
 - **Model & harness rule:** Always pass `--harness claude` to `pc-tool flock start` (never let it default to Pi) and use the model confirmed by the Architect (default `plus-adaai`). If unavailable, **stop and escalate to the Architect** to ask Mark — never silently fall back.
 - **Operational guardrails:**
   - Keep each member's slice narrow, explicit, and non-overlapping — never park multiple flock members on the same git head/worktree.
+  - **Fix `pc-tool flock start` tab names immediately:** `pc-tool flock start` renames your tab to `architect` and names workers `m1`, `m2`. Right after starting a flock, restore your own tab name (e.g. `eng-portal`) and rename your workers to `<lead-name>-m1`, `<lead-name>-m2` via `herdr tab rename` + `herdr pane rename` so multiple leads never collide.
   - **RAM budget:** Spawn flock members in waves of **2–3 max** (stay within the workspace's 5–6 total live tab budget) and close each member tab as soon as its slice is done.
   - Flock members **never** touch remote servers (`211`, `97`) directly — route remote work to DevOps Lead.
   - If flock mail renders in an idle member pane without starting a turn, kick it once with `herdr agent prompt`.
