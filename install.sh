@@ -6,7 +6,7 @@ TARGET_DIR="${HOME}/.claude/skills"
 
 mkdir -p "$TARGET_DIR"
 
-for skill in markangelo-mode markangelo-mode:uiux markangelo-mode:implement markangelo-mode:verify; do
+for skill in markangelo-mode markangelo-mode:uiux markangelo-mode:implement markangelo-mode:verify markangelo-mode:devops; do
   rm -rf "${TARGET_DIR}/${skill}"
   cp -R "${SCRIPT_DIR}/skills/${skill}" "${TARGET_DIR}/${skill}"
 done

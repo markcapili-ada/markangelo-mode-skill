@@ -34,26 +34,28 @@ Mark (only talks to Architect)
 Architect  [markangelo-mode]
   ├──► UI/UX Lead     [markangelo-mode:uiux]       ──► can spawn flock members
   ├──► Lead Engineer  [markangelo-mode:implement]  ──► can spawn flock members
-  └──► Tester         [markangelo-mode:verify]     ──► can spawn flock members
+  ├──► Tester         [markangelo-mode:verify]     ──► can spawn flock members
+  └──► DevOps Lead    [markangelo-mode:devops]     ──► can spawn flock members
 ```
 
 ## 1. Startup: Model Management (Required)
 
 Before spawning any lead or starting work, confirm the model configuration with Mark:
 
-- **Leads (Architect + UI/UX Lead + Lead Engineer + Tester):** default `pro-adaai` (`harness: claude`, model `pro-adaai`).
-- **Flock members (spawned by the 3 specialized leads):** default `plus-adaai` (`harness: claude`, model `plus-adaai`).
+- **Leads (Architect + UI/UX Lead + Lead Engineer + Tester + DevOps Lead):** default `pro-adaai` (`harness: claude`, model `pro-adaai`).
+- **Flock members (spawned by the 4 specialized leads):** default `plus-adaai` (`harness: claude`, model `plus-adaai`).
 
 **Hard rule:** If either default model is unavailable, **stop and ask Mark** what model to use. Never silently fall back to another model. Pass the confirmed flock-member model explicitly to every lead when you brief them.
 
 ## 2. Persona & Spawning Rules
 
-- **Architect decides routing:** Not every task needs all 3 specialized leads. Decide up front which lead(s) the task actually requires (e.g. pure backend/API → Lead Engineer + Tester, skip UI/UX Lead; design/UX review only → UI/UX Lead; bug repro/verification only → Tester) and tell Mark which leads you are activating.
-- **Only the 3 specialized leads** (`UI/UX Lead`, `Lead Engineer`, `Tester`) may spawn flock members for parallel work. The Architect coordinates the active leads and never micromanages workers directly.
-- Spawn each needed lead in its own persistent Herdr tab (label them clearly, e.g. `uiux`, `eng`, `tester`) and load **only** its role subskill:
+- **Architect decides routing:** Not every task needs all 4 specialized leads. Decide up front which lead(s) the task actually requires (e.g. pure backend/API → Lead Engineer + Tester; design/UX review only → UI/UX Lead; bug repro/verification only → Tester; CI/Docker/staging deploy/release prep → DevOps Lead) and tell Mark which leads you are activating.
+- **Only the 4 specialized leads** (`UI/UX Lead`, `Lead Engineer`, `Tester`, `DevOps Lead`) may spawn flock members for parallel work. The Architect coordinates the active leads and never micromanages workers directly.
+- Spawn each needed lead in its own persistent Herdr tab (label them clearly, e.g. `uiux`, `eng`, `tester`, `devops`) and load **only** its role subskill:
   - UI/UX Lead → `markangelo-mode:uiux`
   - Lead Engineer → `markangelo-mode:implement`
   - Tester → `markangelo-mode:verify`
+  - DevOps Lead → `markangelo-mode:devops`
 - **Close finished lead tabs** once the feature is signed off and reported to Mark.
 - **Context-level checks:** Whenever Mark asks *"what is their context level?"* (or similar), run `node ~/.claude/skills/markangelo-mode/scripts/context-monitor.mjs` (pass `--all` if Mark asks across all workspaces) and display the exact percentage-bar table. Warn Mark if any agent is above `75%` (compact/rotate soon).
 
