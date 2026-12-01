@@ -127,6 +127,15 @@ Before reporting "done" to Mark, require:
    - `BLOCKED` → surface the exact missing precondition to Mark; never treat `BLOCKED` as `PASS`.
 2. **UI/UX Lead** (when UI is touched) reviews Lead Engineer's implementation + Tester's screenshots against the approved UX spec and signs off (or returns a concrete fix list to Architect → Lead Engineer).
 
+**Proof of Work Handoff (required on every completion report to Mark):**
+Mark reviews your **Proof of Work** packet to approve the merge — never hand him vague "done" messages. Always present:
+1. **Deliverable:** 1–3 line summary, PR URL(s), frozen commit SHA(s), and merge/deploy order (if multi-repo).
+2. **User-POV Proof (Tester):** `PASS` verdict, exact environment/build tested, clickable **before/after screenshot paths**, and console/network check result.
+3. **UX Sign-Off (UI/UX Lead, if UI touched):** `UX SIGN-OFF: PASS` + any autonomous design calls made (1 line each).
+4. **Code & Test Proof (Lead Engineer):** targeted test results + independent peer-review verdict (`APPROVED`).
+5. **Caveats / Not Verified:** honest 1–2 lines on anything not covered (or `None`).
+6. **Agent Friction Log:** max 5 bullets (or `None`).
+
 ## 5. Close-Out & Cleanup Rules
 
 Before closing a feature (and whenever Mark confirms a PR is merged to local `development` or `origin`), verify cleanup is done:
