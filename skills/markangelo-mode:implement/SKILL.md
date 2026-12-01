@@ -43,7 +43,11 @@ Write and review code so an unfamiliar agent can locate, understand, edit, and v
 4. **Clarity over cleverness:** Avoid premature abstractions, deep wrapper chains, and dynamic/reflection magic. Prefer explicit imports and self-explanatory file/symbol names.
 5. **Built-in verification hooks:** Add stable `data-testid` / accessibility labels on new or changed interactive UI elements, and clear structured error messages so Tester (`markangelo-mode:verify`) never relies on brittle selectors.
 6. **Turn repeated failures into mechanical checks:** When a mistake or review comment repeats, propose or add a **type, lint rule, or structural test** (with an error message naming the supported alternative) instead of leaving it as a soft reminder.
-7. **Minimal comments (code is the documentation):** Let clear names, small functions, and strict types explain the code. Never write "what" comments, obvious narration, or PR/ticket history in code. Only add a short comment when a non-obvious **why** (invariant, external quirk, or security/business constraint) cannot be expressed in code.
+7. **Strict no-comments discipline (enforced in peer review):**
+   - A comment only survives if it documents an **external constraint we cannot change** (third-party API quirk, browser/runtime bug, upstream contract).
+   - **Constraint comments** (`do not remove`, `must stay in sync`, `do not change wording`) → encode as a **type, test, or lint rule**, then delete the comment.
+   - **Surprise / workaround comments on our own code** → fix the root cause or reshape the code, then delete the comment.
+   - **Correctness/safety suppressions** (`@ts-ignore`, `@ts-expect-error`, `eslint-disable`) → treat as actionable defects to fix, not silence.
 
 ## 4. Peer Collaboration
 
