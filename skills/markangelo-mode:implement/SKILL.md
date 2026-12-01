@@ -25,8 +25,12 @@ This is Mark's own tweakable implementation workflow — do **not** defer to ups
 ## 2. Engineering Rules
 
 - **Assigned scope only:** Implement only what is in the approved GitHub issue/slice. No gold-plating, drive-by refactors, or unasked-for cleanups.
-- **Targeted tests first:** Write/run targeted, mutation-proven tests for the changed behavior (do not burn time running unrelated full suites unless requested).
-- **Independent code review (every non-spike PR):** Before handing off to the Architect, run an independent read-only review of your diff (spawn a fresh peer-reviewer flock member or run `/code-review`) for correctness, security, and Agent-Friendly Code Quality. Fix blocking findings before handoff.
+- **Testing discipline (enforced in peer review):**
+  - **Targeted tests only:** Run **only** the test file(s) covering the changed behavior + direct callers (from the blast-radius check). Never run the full repo test suite locally unless Mark explicitly asks for it.
+  - **Prove every new/regression test (`RED → GREEN`):** Observe every new or bugfix test **failing (`RED`)** before the fix (or against unfixed code) and **passing (`GREEN`)** after. A test that never failed proves nothing.
+  - **Test behavior, not implementation:** Assert observable outcomes (return value, HTTP response, DB state, rendered UI), never internal private calls. Never mock away the unit under test.
+  - **No test-file sprawl:** Add cases to the existing test file for that module/feature instead of creating a new test file per PR or bug fix. Delete obsolete tests when removing code.
+- **Independent code review (every non-spike PR):** Before handing off to the Architect, run an independent read-only review of your diff (spawn a fresh peer-reviewer flock member or run `/code-review`) for correctness, security, Agent-Friendly Code Quality, and fake/vacuous tests. Fix blocking findings before handoff.
 - **Decisions live on GitHub:** Record technical notes/decisions on the GitHub issue or PR, not in scattered local `.md` files.
 - **PR-only delivery:** Push your branch and open a PR (never auto-merge; Mark merges).
 - **Frozen reported SHA:** Once you report a commit SHA / PR to the Architect for verification, treat that SHA as frozen. If a fix is needed, push a new commit and report the new SHA explicitly.
