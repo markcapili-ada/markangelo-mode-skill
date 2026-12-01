@@ -22,10 +22,11 @@ Each repository owns its own stack-specific verification setup:
   - Expected behavior (including reload/persistence where relevant)
   - Code entry points (navigation aid only — always verify against the running app)
 
-### Bootstrap Rule
+### Bootstrap & Maintenance Rule
 If a repo has **no `docs/verify/README.md`** or no feature map for the current task:
 - If you can discover how to boot and authenticate the app locally, **bootstrap a minimal `docs/verify/README.md` and `docs/verify/features/<feature>.md`** first, then run verification.
 - If a real precondition is missing (no test account, broken env, missing mobile simulator/driver, unreachable dependency), **stop and return `BLOCKED`** with the exact missing items.
+- **Keep feature maps fresh:** If a PR changes routes, selectors, or expected behavior and `docs/verify/features/<feature>.md` is now stale, flag it so Lead Engineer updates the map in the same PR — never let feature maps rot.
 
 ## 2. Verification Procedure
 
