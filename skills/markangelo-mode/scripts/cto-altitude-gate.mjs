@@ -28,6 +28,7 @@ const LOW_LEVEL_PATTERNS = [
   { re: /\b(full stop|period|punctuation|wording|copy tweak|empty[- ]column|empty[- ]state|fallback text)\b/i, reason: "Copy, punctuation, and empty-state text are below CTO altitude — decide with UI/UX Lead and state your call in 1 line." },
   { re: /\b(prettier|eslint|lint rule|formatting|padding|margin|spacing|font size|color hex)\b/i, reason: "Formatting and styling details are below CTO altitude — decide autonomously." },
   { re: /\b(wireframe column|column order|which columns)\b/i, reason: "Wireframe/table column alignment is below CTO altitude — decide with UI/UX Lead and state your call in 1 line." },
+  { re: /\b(approve|defer)\b[\s\S]{0,60}\b(item|fix|fix-list|arch-\d+|phase|finding|audit)\b|\b(which|what)\s+(fix|item|finding|audit)s?\b[\s\S]{0,40}\b(approve|defer|fix|include)\b/i, reason: "Audit fix-list / approve-or-defer pick-lists are below CTO altitude — decide the engineering fix list yourself and only escalate true security/money/policy/scope calls." },
   { re: /\b(prune docker|docker network|clear docker|clean up worktree)\b/i, reason: "Local Docker/worktree cleanup is IT-department work — handle it autonomously." },
 ];
 
