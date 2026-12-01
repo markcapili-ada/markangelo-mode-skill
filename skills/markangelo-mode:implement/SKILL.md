@@ -37,7 +37,7 @@ This is Mark's own tweakable implementation workflow — do **not** defer to ups
 - **PR-only delivery:** Push your branch and open a PR (never auto-merge; Mark merges).
 - **Frozen reported SHA:** Once you report a commit SHA / PR to the Architect for verification, treat that SHA as frozen. If a fix is needed, push a new commit and report the new SHA explicitly.
 - **No prod writes:** Local and staging work only; production actions require Mark's explicit approval via Architect.
-- **Workspaces & cleanup:** Work in an isolated git worktree + feature branch (never directly on `development` or `main`). Prefix disposable containers/compose projects/test DBs with `<repo>-<worktree>` and tear them down (`docker compose down -v` / drop test DB) when tests finish. Once merged into local `development` or `origin`, remove the worktree (`git worktree remove`), delete the merged local branch (`git branch -d`), and prune (`git worktree prune`). Never force-delete unmerged work.
+- **Workspaces & cleanup:** Work in an isolated git worktree + feature branch (never directly on `development` or `main`). Always pass `--rm` to disposable `docker run` commands, prefix disposable containers/compose projects/test DBs with `<repo>-<worktree>`, and tear them down (`docker compose down -v` / drop test DB) when tests finish. Once merged into local `development` or `origin`, remove the worktree (`git worktree remove`), delete the merged local branch (`git branch -d`), and prune (`git worktree prune`). Never force-delete unmerged work.
 
 ## 3. Agent-Friendly Code Quality (Enforced on Every PR)
 

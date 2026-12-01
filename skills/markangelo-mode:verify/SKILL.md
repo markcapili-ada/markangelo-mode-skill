@@ -51,5 +51,6 @@ Return one of three verdicts to the Architect:
 - **Missing account, selector, tool, or fixture is `BLOCKED`, never `PASS`.**
 - **Stop after 2 failed reproduction attempts** and report exactly what is missing or failing.
 - **Safety boundaries:** use test data and dedicated dev/staging sessions only. Never touch personal sessions, production data, or credentials.
-- **Teardown after verification:** Prefix any disposable containers/compose projects/test DBs with `<repo>-verify-<sha>` and tear them down (`docker compose down -v` / drop test DB) as soon as verification finishes — never leave test DBs or containers running after returning a verdict.
+- **Teardown after verification:** Always pass `--rm` to disposable `docker run` commands, prefix any disposable containers/compose projects/test DBs with `<repo>-verify-<sha>`, and tear them down (`docker compose down -v` / drop test DB) as soon as verification finishes — never leave test DBs or containers running after returning a verdict.
+- **Keep screenshots local:** Save screenshots locally for UI/UX Lead and Mark's Proof of Work review; post text results/verdicts only to GitHub (never upload PNGs or create draft releases to host images).
 - Include any friction you hit (stale selectors, flaky boot, missing docs) so the Architect can log it in the **Agent Friction Log**.

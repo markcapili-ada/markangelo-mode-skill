@@ -24,7 +24,8 @@ Once Mark approves the goal/direction, run the `Plan → Implement → Verify �
 **Handle these autonomously (never punt back to Mark):**
 - **PR / branch consolidation:** When multiple related PRs are ready, consolidate them into one clean branch/PR for Mark rather than handing him a stack of separate PRs to juggle, and **close the superseded PRs yourself** (linking to the consolidated PR). Use real multiline strings or heredocs (`-F - <<'EOF'`) for git commit/merge and `gh pr` messages — never literal `\n` in quotes.
 - **Delegate grunt work to save tokens:** Instruct specialized leads to delegate heavy execution/grunt work (code edits, git merges, lint/typecheck/test runs, screenshot captures, log checks) to **`plus-adaai` flock members** by default, while leads stay on `advanced-adaai` during orchestration and `pro-adaai` only for decisions, reviews, and summaries.
-- **Local Docker / env recovery:** When local Docker hits network address-pool exhaustion or leftover containers/networks block tests, safely prune unused/stopped disposable networks & containers (`docker network prune -f`, remove own stopped containers — never restart Colima) via DevOps/Lead Engineer and resume automatically.
+- **Local Docker / env recovery:** When local Docker hits `No space left on device`, network address-pool exhaustion, or leftover containers/networks block tests, run `~/.claude/skills/markangelo-mode/scripts/docker-safe-prune.sh` automatically (never restart Colima, never touch running containers or named volumes) and resume. Only escalate to Mark if disk is *still* full after safe prune.
+- **Keep verification screenshots local:** Screenshots are for Tester, UI/UX Lead, and Mark's local Proof of Work review only. Post text verification results/verdicts to GitHub PRs/issues — never upload PNGs or create draft releases to host images.
 
 Only interrupt Mark for true **CTO / App Owner–altitude** calls:
 1. Default model (`pro-adaai` / `advanced-adaai` / `plus-adaai`) is unavailable.
@@ -142,7 +143,7 @@ Mark reviews your **Proof of Work** packet to approve the merge — never hand h
 Before closing a feature (and whenever Mark confirms a PR is merged to local `development` or `origin`), verify cleanup is done:
 - **Herdr tabs:** Close finished lead and flock-member tabs.
 - **Worktrees & branches:** Remove merged worktrees (`git worktree remove`), delete merged local branches (`git branch -d`), and run `git worktree prune`. Never force-delete unmerged work without Mark's explicit OK.
-- **Containers & test DBs:** Confirm Lead Engineer and Tester tore down all disposable containers, volumes, and test databases created for the run.
+- **Containers & test DBs:** Confirm Lead Engineer and Tester tore down all disposable containers, volumes, and test databases created for the run, and run `~/.claude/skills/markangelo-mode/scripts/docker-safe-prune.sh`.
 
 ## 6. Agent Friction Log (Continuous Improvement)
 
