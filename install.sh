@@ -11,6 +11,6 @@ for skill in markangelo-mode markangelo-mode:uiux markangelo-mode:implement mark
   cp -R "${SCRIPT_DIR}/skills/${skill}" "${TARGET_DIR}/${skill}"
 done
 
-chmod +x "${TARGET_DIR}/markangelo-mode/scripts/context-monitor.mjs"
+chmod +x "${TARGET_DIR}/markangelo-mode/scripts/"*.mjs
 
 echo "Installed markangelo-mode skills to ${TARGET_DIR}"

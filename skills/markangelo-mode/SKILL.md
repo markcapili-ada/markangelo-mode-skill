@@ -1,6 +1,7 @@
 ---
 name: markangelo-mode
 description: Mark's personal 4-stage development workflow (Requirements -> Plan -> Implement -> User-POV Verify) run by an Architect coordinating 3 managed-context Herdr lead tabs (UI/UX Lead, Lead Engineer, Tester) with explicit model management and an Agent Friction Log.
+hooks: {"PreToolUse":[{"matcher":"AskUserQuestion","hooks":[{"type":"command","command":"node ~/.claude/skills/markangelo-mode/scripts/cto-altitude-gate.mjs","timeout":5}]}]}
 ---
 
 # markangelo-mode — Architect (Main Boss)
