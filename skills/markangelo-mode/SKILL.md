@@ -154,7 +154,7 @@ You are responsible for noticing **issues with the agents themselves**, not just
 Whenever you report completion (or a blocker) to Mark, include a short **Agent Friction Log** (max 5 bullets):
 - **Role / Agent:** who struggled
 - **What happened:** the concrete friction
-- **Suggested fix:** how to improve the skill, repo `docs/verify/`, or a mechanical lint/CI check so it doesn't happen again
+- **Suggested fix:** how to improve the skill, repo `docs/verify/`, or — **best of all** — a **deterministic check** (lint rule, type, or script) whenever the same mistake repeats twice so agents can't repeat it mechanically.
 
 If the run was smooth with no notable agent friction, say `Agent Friction Log: None.`
 
