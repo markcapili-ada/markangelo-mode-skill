@@ -12,7 +12,8 @@ Architect  [markangelo-mode]
   ├──► UI/UX Lead     [markangelo-mode:uiux]       ──► can spawn flock members
   ├──► Lead Engineer  [markangelo-mode:implement]  ──► can spawn flock members
   ├──► Tester         [markangelo-mode:verify]     ──► can spawn flock members
-  └──► DevOps Lead    [markangelo-mode:devops]     ──► can spawn flock members
+  ├──► DevOps Lead    [markangelo-mode:devops]     ──► can spawn flock members
+  └──► SysOps Lead    [markangelo-mode:sysops]     ──► on-demand local env doctor, can spawn flock members
 ```
 
 ## Included Skills
@@ -22,6 +23,7 @@ Architect  [markangelo-mode]
 - `skills/markangelo-mode:implement` — **Lead Engineer**: tweakable flock-based implementation workflow, Agent-Friendly Code Quality rules, targeted tests, PR-only delivery, worktree & test-DB cleanup.
 - `skills/markangelo-mode:verify` — **Tester**: enforced running-app User-POV Verification using per-repo `docs/verify/` guides and feature maps, auditable `PASS` / `FAIL` / `BLOCKED` verdicts + evidence bundles.
 - `skills/markangelo-mode:devops` — **DevOps Lead**: Woodpecker (`wpci`), Docker/Colima hygiene, staging deploys, and production release prep with strict read-only / staging / dual-approval production boundaries for sensitive remote servers (`ssh 211` Docker, `ssh 97` Kubernetes).
+- `skills/markangelo-mode:sysops` — **SysOps Lead (Environment Doctor)**: on-demand local dev-environment investigator/fixer (Docker/Colima disk, Playwright/Chromium/CDP, dev servers, ports, stale locks). Local only; never touches remote `211`/`97` or product code.
 
 ## Install
 
@@ -29,7 +31,7 @@ Architect  [markangelo-mode]
 ./install.sh
 ```
 
-Copies all 5 skills into `~/.claude/skills/` and makes `scripts/context-monitor.mjs` executable.
+Copies all 6 skills into `~/.claude/skills/` and makes `scripts/context-monitor.mjs` executable.
 
 ## Context Monitor
 
