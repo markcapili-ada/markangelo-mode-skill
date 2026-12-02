@@ -58,6 +58,7 @@ Write and review code so an unfamiliar agent can locate, understand, edit, and v
 9. **Blast-radius check before shared edits:** Before modifying shared helpers, types, or API contracts, trace all callers/consumers first so a local fix never silently breaks another screen or service.
 10. **Subtract before adding:** Prefer deleting dead/legacy code and migrating callers cleanly over leaving backwards-compatibility shims or unused branches behind.
 11. **Unslop pass & keep feature maps fresh:** Before opening a PR, strip AI slop (redundant wrappers, guards for impossible states, dead code) and update `docs/verify/features/<feature>.md` in the same PR if you changed routes, selectors, or user-facing behavior.
+12. **Legacy code is not the gold standard (ratchet forward):** Never copy messy, over-abstracted, or AI-slop patterns from surrounding old code just to "match existing style." Write new and touched code to `markangelo-mode`'s quality bar while keeping edits scoped to your slice — no drive-by rewrites of untouched files; log a follow-up issue if legacy debt blocks clean work.
 
 ## 4. Peer Collaboration
 
