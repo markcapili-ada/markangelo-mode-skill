@@ -19,7 +19,7 @@ Architect  [markangelo-mode]
 ## Included Skills
 
 - `skills/markangelo-mode` — **Architect**: autonomous local/staging loop, model confirmation (`pro-adaai` leads / `plus-adaai` flock members), hard production guardrail, close-out cleanup, Agent Friction Log, CTO Learning Loop, and context monitor.
-- `skills/markangelo-mode:uiux` — **UI/UX Lead**: `impeccable` + per-repo `DESIGN.md` style guide, text wireframes + numbered picks during planning, visual/UX sign-off.
+- `skills/markangelo-mode:uiux` — **UI/UX Lead**: `impeccable` + per-repo `DESIGN.md` style guide, text wireframes + numbered picks during planning, and visual/UX sign-off against an approved mockup when applicable.
 - `skills/markangelo-mode:implement` — **Lead Engineer**: tweakable flock-based implementation workflow, Agent-Friendly Code Quality rules, targeted tests, PR-only delivery, worktree & test-DB cleanup.
 - `skills/markangelo-mode:verify` — **Tester**: enforced running-app User-POV Verification using per-repo `docs/verify/` guides and feature maps, auditable `PASS` / `FAIL` / `BLOCKED` verdicts + evidence bundles.
 - `skills/markangelo-mode:devops` — **DevOps Lead**: Woodpecker (`wpci`), Docker/Colima hygiene, staging deploys, and production release prep with strict read-only / staging / dual-approval production boundaries for sensitive remote servers (`ssh 211` Docker, `ssh 97` Kubernetes).
@@ -31,7 +31,13 @@ Architect  [markangelo-mode]
 ./install.sh
 ```
 
-Copies all 6 skills into `~/.claude/skills/` and makes `scripts/context-monitor.mjs` executable.
+Copies all 6 skills into `~/.claude/skills/` and makes the bundled scripts executable. **The installer replaces those skill directories:** back up any local skill customizations first.
+
+## Learning and safety
+
+- Generic per-role learning logs are private local state under `~/.claude/markangelo-mode/learnings/`. They are outside the replaced skill directories and are not automatically synced between machines. The shared learning protocol is bundled with the skill.
+- The Docker cleanup helper defaults to preview and requires explicit, run-owned resource IDs and labels. It does not globally prune the daemon or delete volumes. See the SysOps skill for its scope and restrictions.
+- The Architect's question hook is advisory only; it neither blocks a question nor grants permission.
 
 ## Context Monitor
 
