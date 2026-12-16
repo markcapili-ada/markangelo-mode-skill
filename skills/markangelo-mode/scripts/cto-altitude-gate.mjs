@@ -12,7 +12,7 @@ if (Array.isArray(payload?.tool_input?.questions) && payload.tool_input.question
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: {
       hookEventName: 'PreToolUse',
-      additionalContext: 'For future questions, investigate and decide routine technical details within the authorized scope. Never suppress a required approval or waive an explicit owner limit, safety boundary, protected resource, or production restriction. This advisory does not block the current question.',
+      additionalContext: 'Decision check: decide Engineering calls (structure, tests, internal refactors, DESIGN.md polish, model/lead routing, local recovery) with leads; only ask Mark for Product/Owner calls (business rules, scope/contract changes, explicitly requested UI mockup approvals, security/PII, unavailable default models, production/shared-resource approvals, or unresolved blockers). Never suppress a required approval or waive an explicit safety boundary. This advisory does not block the current question.',
     },
   }));
 }

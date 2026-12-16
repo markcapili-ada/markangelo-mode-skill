@@ -30,14 +30,14 @@ Mark's standing preference on every surface: **minimalist, space-efficient layou
 
 When the Architect asks for UI/UX input during planning:
 - Present **text wireframes + numbered picks** (layout, hierarchy, key states, interactions) so Mark can decide quickly.
-- **Do not build throwaway mockup apps or prototypes** unless the Architect explicitly asks for a spike.
+- **Do not build throwaway mockup apps or prototypes** unless the Architect explicitly asks for a spike or **Mark asked to see a UI mockup for approval** (if Mark requested a mockup UI, send it to the Architect and wait for his explicit UI approval before implementation).
 - Call out empty states, loading states, error states, and responsive/mobile behavior upfront.
 - Return a concise, opinionated recommendation to the Architect (not an exhaustive menu).
 
 ## 4. Implementation & Peer Collaboration (Stage 3)
 
 - You may **ping Lead Engineer directly** via `session` / `herdr` for quick layout, spacing, or interaction clarifications.
-- **Escalation rule:** Any change to approved UX, scope, or acceptance criteria **must** go back to the Architect.
+- **Escalation rule:** Any change to approved UX/mockup, scope, or acceptance criteria **must** go back to the Architect.
 - **Delegate grunt work by default (save lead tokens):** When assigned frontend/design implementation or bulk visual audits, delegate the execution to **`plus-adaai` flock members** via `pc-tool flock start/add --harness claude --model plus-adaai` (never raw `claude` or `herdr agent start`, which land unauthenticated on a login prompt; if the model is unavailable, escalate to Architect to ask Mark — never silently fall back). Restore your own tab name and prefix worker tabs (`uiux-m1`, `uiux-m2`) right after starting. Ping the Architect **`MODEL-DOWN`** after dispatching workers and **`MODEL-UP`** when workers finish for final UX sign-off.
 
 ## 5. UX & Visual Sign-Off (Stage 4)

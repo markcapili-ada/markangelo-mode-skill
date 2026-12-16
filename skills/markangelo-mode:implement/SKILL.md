@@ -66,7 +66,7 @@ Write and review code so an unfamiliar agent can locate, understand, edit, and v
 
 - You may **ping UI/UX Lead directly** via `session` / `herdr` for quick layout/component clarifications.
 - You may **ping Tester directly** to share local boot notes, routes, or `data-testid` selectors.
-- **Escalation rule:** Any change to scope, API contract, or approved UX **must** escalate to the Architect.
+- **Escalation rule:** Any change to scope, business rules, external/API contract, or approved UX/mockup **must** escalate to the Architect (who decides Engineering calls and escalates Product/Owner calls to Mark).
 
 ## 5. Handoff to Architect (Ready for Stage 4)
 

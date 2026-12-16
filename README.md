@@ -14,7 +14,7 @@ Autonomy is earned through verification and bounded by explicit permissions. The
 
 ## Principles
 
-1. **The owner sets direction; the Architect owns execution.** Once the goal and constraints are clear, the Architect investigates, makes routine technical decisions, coordinates the leads, and returns a recommendation. Escalate business decisions, security and data boundaries, production work, unavailable models, and genuine blockers—not questions the team can answer itself.
+1. **The owner sets Product direction; the Architect owns Engineering execution.** Once the goal and constraints are clear, the Architect decides technical structure, tests, verification mechanics, routine `DESIGN.md` craft, lead/model routing, and local recovery. Escalate Product and Owner calls—business/money/RBAC rules, scope or external contract changes, explicitly requested UI mockup approvals, security/PII boundaries, production or shared-resource approvals, unavailable default models, and genuine blockers—not Engineering questions the team can answer itself.
 2. **Trust must be earned from the user's point of view.** A green build or unit test is not proof that a person can complete a flow. Verify the running application at the exact build under review. If the required environment, access, or evidence is missing, report `BLOCKED`, not `PASS`.
 3. **Proof is the handoff.** Report the deliverable and frozen revision, verification steps and observations, test and independent review results, applicable UX sign-off, caveats, and agent friction. The owner reviews evidence, not a vague “done.”
 4. **Give each role a focused context.** The Architect brings in only the specialists the work needs. Leads have their own responsibilities and can delegate to visible flock workers; they can also clarify details directly with one another. Scope or approved-design changes go back through the Architect.
@@ -89,9 +89,11 @@ If a project has not documented a flow, the Tester should establish a minimal re
 
 ## Models and resource management
 
-The current defaults are `pro-adaai` for the Architect and lead decisions, `advanced-adaai` for specialized leads during routine orchestration, and `plus-adaai` for flock workers. The Architect stays on `pro-adaai`. Defaults are used without asking for routine confirmation; if a required model is unavailable, escalate rather than silently substituting another.
+The Architect assigns each lead's model within the approved policy. Current defaults remain `pro-adaai` for the Architect and lead decisions, `advanced-adaai` for specialized leads during routine orchestration, and `plus-adaai` for flock workers. The Architect confirms its own session is on `pro-adaai` before dispatch; a machine's global model setting may differ. Defaults are used without asking for routine confirmation.
 
-Model availability and switching depend on the local harness and provider; the workflow's switching instructions are not proof that a switch succeeded. The Architect should verify agent status and preserve handoffs before releasing idle resources.
+In an owner-approved, bounded evaluation, the Architect may assign `advanced-adaai` to a Tester or SysOps lead for a repeatable low-risk synthetic or read-only trial and its trial-only report. This does not change the normal lead defaults or replace product sign-off. Escalate ambiguous or real-world safety decisions to `pro-adaai` and preserve all approval and shared-resource boundaries.
+
+For an existing lead, the Architect uses the model picker's session-only selection where available, verifies the selection, and handles an exact model-switch confirmation without changing the global default. If a switch fails or a required model is unavailable, stop and escalate rather than silently substituting another. A displayed model selection is not independent proof of the provider's underlying route.
 
 For a context snapshot, ask the Architect “what is their context level?” or run:
 
