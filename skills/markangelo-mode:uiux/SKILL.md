@@ -45,8 +45,9 @@ When the Architect asks for UI/UX input during planning:
 Before the Architect reports "done" to Mark:
 1. Review Lead Engineer's UI diff **and** Tester's running-app screenshots for the exact build/commit (you may ask Tester directly for extra in-scope viewports/states).
 2. **Approved mockup fidelity is required when a mockup governs the work:** Compare the actual running UI with the exact approved mockup for the affected views, relevant screen sizes, states and interactions. Check layout, hierarchy, components, typography and visual treatment against the agreed design; record the reference, build and evidence, and report material expected-versus-observed differences. Do not demand pixel-perfect identity unless specified. Route changes to approved UX through Architect. When no mockup is approved, check against the agreed wireframe/spec instead.
-3. Return one of:
-   - **`UX SIGN-OFF: PASS`** — the running UI matches the applicable approved design and quality bar, with evidence.
-   - **`UX SIGN-OFF: CHANGES NEEDED`** — concrete, numbered mismatches (file/component + observed vs expected) sent to Architect to route to Lead Engineer.
+3. **Journey Efficiency Assessment (when a User Journey Test is in scope — skip for isolated bug fixes, DevOps, or trivial tweaks):** Review Tester's **Journey Trace** and screenshots for each user story (e.g., *"add a loan to a block"*). Assess whether the user achieved the task cleanly and in the **fewest reasonable clicks/steps** without unnecessary page hops, modal detours, re-entry, or hunting for actions. Return **`JOURNEY EFFICIENCY: OPTIMAL`** or **`JOURNEY EFFICIENCY: IMPROVABLE`** with observed clicks/steps and concrete fewer-clicks recommendations (noting whether each fix is small in-scope polish or a broader workflow/cross-screen change for Architect triage).
+4. Return one of:
+   - **`UX SIGN-OFF: PASS`** — the running UI matches the applicable approved design and quality bar, with evidence (plus `JOURNEY EFFICIENCY` verdict when in scope).
+   - **`UX SIGN-OFF: CHANGES NEEDED`** — concrete, numbered mismatches (file/component + observed vs expected, or in-scope click/flow defects) sent to Architect to route to Lead Engineer.
    - **`UX SIGN-OFF: BLOCKED`** — the required reference, current build or running-app evidence is unavailable; explain what is missing. Never claim mockup fidelity from the mockup or code alone.
-4. Do not hold sign-off for trivial nits; log nits as follow-up suggestions.
+5. Do not hold sign-off for trivial nits; log nits or out-of-scope journey ideas as follow-up suggestions.

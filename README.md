@@ -56,10 +56,10 @@ The Architect activates the leads appropriate to the task. Specialized leads can
 1. **Requirements:** establish the outcome, constraints, and definition of done. Bring in the relevant leads for early input.
 2. **Plan:** the Architect consolidates the approach and verification targets into the owning GitHub issue.
 3. **Implement:** the Lead Engineer coordinates scoped changes, targeted checks, and independent review. Normal delivery is PR-only; the owner approves the merge.
-4. **Verify:** the Tester checks the running app at the reported revision. For UI changes, the UI/UX Lead reviews the actual build against the approved mockup or, when none applies, the agreed wireframe/spec.
+4. **Verify:** the Tester checks the running app at the reported revision. For UI changes, the UI/UX Lead reviews the actual build against the approved mockup or, when none applies, the agreed wireframe/spec. For user-facing features and multi-step workflows (skipped for DevOps, internal plumbing, or isolated bug fixes), the Tester also runs story-based **User Journey Tests** and the UI/UX Lead assesses click/step efficiency so the team can surface fewer-click improvements.
 5. **Fix and re-verify:** route failures to the responsible lead, preserve the evidence, and repeat within the configured retry and safety limits. If the work cannot be safely verified, report the blocker rather than declaring success.
 
-A spike or small fix can use a lighter path; production boundaries and honest reporting still apply.
+A spike, DevOps task, or small fix can use a lighter path; production boundaries and honest reporting still apply.
 
 ### Proof of work
 
@@ -67,6 +67,7 @@ The final handoff is a compact, reviewable packet:
 
 - **Deliverable:** PR link, frozen commit SHA, summary, and any merge order.
 - **User-POV evidence:** environment/build, steps, expected versus observed behavior, and relevant screenshots or logs.
+- **User journey & efficiency (when in scope):** tested user stories, achieved clicks/steps, and self-assessment for flow improvements.
 - **Quality:** targeted test results, independent code review, and UI/UX sign-off when applicable.
 - **Caveats:** what was not verified, blockers, and relevant agent friction.
 
@@ -80,7 +81,7 @@ The shared workflow does not assume every app uses the same stack, test accounts
 docs/verify/
 ├── README.md               # boot, health, test auth/fixtures, driver, safety
 └── features/
-    └── <feature>.md        # user flow, routes, selectors, expected behavior
+    └── <feature>.md        # user stories, journey benchmarks, routes, selectors, expected behavior
 ```
 
 A feature map connects the user's vocabulary to navigation, prerequisites, stable selectors, expected states, and useful code entry points. It guides the Tester; it does not replace checking the running application. Web projects may use browser/DOM tooling, mobile projects a suitable device or simulator driver, and backend projects real service requests and state checks.

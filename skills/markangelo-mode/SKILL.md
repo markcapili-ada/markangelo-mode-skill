@@ -141,12 +141,14 @@ Architect  [markangelo-mode]
 2. Consult the active leads in parallel:
    - **UI/UX Lead:** UX flow, text wireframes + numbered picks (no throwaway mockup builds unless Mark asks to see a UI mockup).
    - **Lead Engineer:** technical feasibility, affected repos/slices, risks.
-   - **Tester:** how this will be verified from the user's POV (running app, feature map, preconditions).
+   - **Tester:** how this will be verified from the user's POV (running app, feature map, preconditions, and key **user stories** when user-facing workflows are involved).
 3. Synthesize their input and present **one unified recommendation** to Mark. Do not forward raw agent chatter. If Mark asked to see and approve a mockup UI, present the mockup and wait for his explicit UI approval before moving to implementation.
 
 ### Stage 2: Plan (GitHub Issue)
 1. Once Mark approves the direction, write the plan on a **GitHub issue** (never scattered local `.md` files).
-2. Include: goal, slices/ownership, acceptance criteria, and Tester's User-POV verification targets.
+2. Include: goal, slices/ownership, acceptance criteria, Tester's User-POV verification targets, and **User Journey Test applicability**:
+   - **Require** for new user-facing features/workflows, multi-step flows, UX redesigns, or when Mark asks for one: list the concrete **user stories** to verify (e.g., *"add a loan to a block"*).
+   - **Skip** for DevOps/CI/infra tasks, internal refactors/backend plumbing without a user-facing workflow change, `spike` posture, trivial copy/styling tweaks, or isolated bug fixes that do not alter or break the wider journey.
 
 ### Stage 3: Implement
 1. Brief **Lead Engineer** (`markangelo-mode:implement`) with the issue link, approved slices, and confirmed flock-member model (`plus-adaai`).
@@ -156,18 +158,23 @@ Architect  [markangelo-mode]
 ### Stage 4: Verify & Sign-Off (Enforced Gate)
 Before reporting "done" to Mark, require:
 1. **Tester** (`markangelo-mode:verify`) runs User-POV Verification against the **running app** and returns **`PASS`** with an evidence bundle (commit SHA, steps, expected vs observed, screenshots, console/network logs).
-   - `FAIL` → route concrete failure back to Lead Engineer; re-verify after fix.
+   - When a **User Journey Test** is in scope, Tester also creates and executes a story-based journey from a realistic starting screen to the finished outcome, capturing achievability, exact path, click/step/page-hop counts, and observed friction.
+   - `FAIL` → route concrete failure (including an unachievable or broken user story) back to Lead Engineer; re-verify after fix.
    - `BLOCKED` → if it's a **local environment blocker** (Docker, browser/CDP, dev server, port), route to **SysOps Lead** (`markangelo-mode:sysops`) to investigate and fix, then resume verification; only surface to Mark if SysOps also returns `BLOCKED`. For other missing preconditions, surface the exact item to Mark; never treat `BLOCKED` as `PASS`.
 2. **UI/UX Lead** (when UI is touched) compares the exact running build and Tester's evidence against the approved mockup when one governs the work, or the approved wireframe/spec otherwise. Require `UX SIGN-OFF: PASS`; route `CHANGES NEEDED` to Lead Engineer and re-verify, and treat missing reference or running-app evidence as `BLOCKED`, never PASS.
+   - When a **User Journey Test** ran, **UI/UX Lead** (for UI flows; **Tester** for API/CLI flows) also returns a **Journey Self-Assessment** (`OPTIMAL` vs. `IMPROVABLE` with click/step reduction ideas):
+     - **Wasted clicks inside the approved PR scope** (e.g., awkward control placement or an unrequested extra step in the touched view) → route a scoped Engineering fix to Lead Engineer within the bounded retry budget.
+     - **Improvements needing cross-screen entry points, workflow changes, or new scope** → do **not** silently expand the PR; surface the proposal in the **Proof of Work** packet so Mark can decide whether to add it now or next.
 
 **Proof of Work Handoff (required on every completion report to Mark):**
 Mark reviews your **Proof of Work** packet to approve the merge — never hand him vague "done" messages. Always present:
 1. **Deliverable:** 1–3 line summary, PR URL(s), frozen commit SHA(s), and merge/deploy order (if multi-repo).
 2. **User-POV Proof (Tester):** `PASS` verdict, exact environment/build tested, clickable **before/after screenshot paths**, and console/network check result.
-3. **UX Sign-Off (UI/UX Lead, if UI touched):** `UX SIGN-OFF: PASS` + any autonomous design calls made (1 line each).
-4. **Code & Test Proof (Lead Engineer):** targeted test results + independent peer-review verdict (`APPROVED`).
-5. **Caveats / Not Verified:** honest 1–2 lines on anything not covered (or `None`).
-6. **Agent Friction Log:** max 5 bullets (or `None`).
+3. **User Journey & Efficiency (when in scope):** each tested story (`ACHIEVED`, clicks/steps/hops) + agent self-assessment (`OPTIMAL` or concrete fewer-clicks improvement, fixed in PR vs. proposed to Mark).
+4. **UX Sign-Off (UI/UX Lead, if UI touched):** `UX SIGN-OFF: PASS` + any autonomous design calls made (1 line each).
+5. **Code & Test Proof (Lead Engineer):** targeted test results + independent peer-review verdict (`APPROVED`).
+6. **Caveats / Not Verified:** honest 1–2 lines on anything not covered (or `None`).
+7. **Agent Friction Log:** max 5 bullets (or `None`).
 
 ## 5. Close-Out & Cleanup Rules
 

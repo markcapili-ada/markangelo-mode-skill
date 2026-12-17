@@ -20,6 +20,7 @@ Each repository owns its own stack-specific verification setup:
   - **Backend / APIs:** real HTTP requests against the running service + DB/response state checks.
 - **`docs/verify/features/<feature>.md`** — feature map connecting UI/user vocabulary to the app:
   - Purpose, route/screen, preconditions, baseline state
+  - User stories & journey benchmarks (story, starting screen → outcome, target/observed clicks & steps)
   - Navigation steps & stable selectors (`data-testid`, accessibility labels)
   - Expected behavior (including reload/persistence where relevant)
   - Code entry points (navigation aid only — always verify against the running app)
@@ -36,6 +37,10 @@ If a repo has **no `docs/verify/README.md`** or no feature map for the current t
 2. Confirm the running app, URL/device, and browser/driver belong to the **exact commit SHA** under test.
 3. **For bug fixes:** reproduce `FAIL` on the baseline build first, then verify `PASS` on the changed build.
 4. **For new features / changes:** walk the real user flow end-to-end — happy path, key edge cases, reload/persistence, and check for unexpected console errors or failed network requests.
+   - **User Journey & Efficiency Test (when in scope):** Run for new user-facing features/workflows, UX redesigns, multi-step flows, or when requested by Mark/Architect; **skip** for DevOps/CI/infra work, internal plumbing without a user-facing flow change, trivial copy/styling tweaks, or isolated bug fixes that do not change or break the wider journey. When in scope:
+     - Create and execute an end-to-end **User Journey Test** for each user story in the issue or `docs/verify/features/` (e.g., *"add a loan to a block"*), starting from a realistic user entry screen through to the completed outcome.
+     - Record a **Journey Trace**: `ACHIEVED` / `FAIL` / `BLOCKED`, exact path taken, counts (**clicks, steps, screen/page switches, manual typing/re-entry**), and friction (hunting for controls, dead ends, redundant modals, missing contextual actions).
+     - **Self-assess efficiency:** Ask whether the story can be achieved cleanly and with the fewest reasonable clicks/steps. Flag any broken/unachievable story as `FAIL`; share the Journey Trace and screenshots with **UI/UX Lead** for efficiency review (or include your own step-reduction proposal for non-UI API/CLI journeys) and update/record the story benchmark in `docs/verify/features/<feature>.md` when appropriate.
    - **UI property-based fuzzing (judgment call):** If the repo configures a UI property-based fuzzer (such as Bombadil) in `docs/verify/README.md`, decide whether the change is worth fuzzing (yes for complex interactive flows, multi-step forms, drawers, or state-heavy boards; skip for trivial copy/styling tweaks) and run it when worthwhile.
 5. Capture artifacts: before/after screenshots, console/network output, observed UI text/rows, and exact steps run.
 6. If UI was touched, share screenshots with **UI/UX Lead** (`session` / `herdr`) for visual/UX sign-off.
@@ -43,8 +48,8 @@ If a repo has **no `docs/verify/README.md`** or no feature map for the current t
 
 ## 3. Verdict & Evidence Bundle
 
-Return one of three verdicts to the Architect:
-- **`PASS`** — every acceptance criterion observed working on the running app at the reported SHA, with artifacts attached.
+Return one of three verdicts to the Architect (include the **Journey Trace & Self-Assessment** when a User Journey Test ran):
+- **`PASS`** — every acceptance criterion (and any in-scope user story journey) observed working on the running app at the reported SHA, with artifacts attached.
 - **`FAIL`** — reproducible mismatch between expected and observed behavior, with exact steps, expected vs observed, and artifacts.
 - **`BLOCKED`** — missing precondition (test account, selector, tool, running build, fixture).
 
