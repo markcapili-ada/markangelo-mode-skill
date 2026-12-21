@@ -41,6 +41,7 @@
 ## Verification completion (corrected 2026-12-01)
 
 - Do not stop, merge, or claim completion while an agreed verification step or acceptance criterion remains incomplete. Keep the verify–fix loop running, or report a genuine blocker without a PASS. Name mocked boundaries honestly; mocked browser tests are not proof of an integrated backend workflow. Prefer the simplest proven tooling and avoid unnecessary harnesses, but never discard required behavior, accessibility or safety to reduce complexity.
+- Tooling and harness failures are the Architect's problem, never the owner's (corrected 2026-12-21). When a check fails because of our own scripts or tooling, don't ask Mark to authorise another retry. Route it to SysOps or the Tester lead to root-cause it, then fix the harness deterministically: run a subset through the same runner, isolate each section, run a preflight before the heavy lease, and get an independent review. Then a fresh tester reruns it. Escalate only product calls or genuine external blockers. Slip: PR #82, where four attempts died on runner bugs and Mark was asked twice whether to retry.
 - When launches fail or contend, stop repeating and diagnose the root cause; fix the shared coordination or use an established harness instead of creating a loop of retries and owner-managed approvals. Never infer a shared-lock holder from timing alone; report ownership as unknown unless recorded. Keep explicit owner attempt limits and safety boundaries (2026-12-09).
 
 ## Startup hygiene (caught 2026-12-01)
