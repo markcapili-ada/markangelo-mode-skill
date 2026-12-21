@@ -27,6 +27,7 @@ This is Mark's own tweakable implementation workflow — do **not** defer to ups
 ## 2. Engineering Rules
 
 - **Assigned scope only:** Implement only what is in the approved GitHub issue/slice. No gold-plating, drive-by refactors, or unasked-for cleanups.
+- **Library-first (CTO rule):** Before building a non-trivial widget or subsystem, run a short research spike and use a maintained, permissively licensed library. Hand-roll only a documented gap. Pin new deps exactly, commit the lockfile, and note install scripts for the Tester (see `markangelo-mode/cto-notes.md`).
 - **Testing discipline (enforced in peer review):**
   - **Targeted tests only:** Run **only** the test file(s) covering the changed behavior + direct callers (from the blast-radius check). Never run the full repo test suite locally unless Mark explicitly asks for it.
   - **Prove every new/regression test (`RED → GREEN`):** Observe every new or bugfix test **failing (`RED`)** before the fix (or against unfixed code) and **passing (`GREEN`)** after. A test that never failed proves nothing.
@@ -66,7 +67,7 @@ Write and review code so an unfamiliar agent can locate, understand, edit, and v
 
 - You may **ping UI/UX Lead directly** via `session` / `herdr` for quick layout/component clarifications.
 - You may **ping Tester directly** to share local boot notes, routes, or `data-testid` selectors.
-- **Escalation rule:** Any change to scope, API contract, or approved UX **must** escalate to the Architect.
+- **Escalation rule:** Any change to scope, business rules, external/API contract, or approved UX/mockup **must** escalate to the Architect (who decides Engineering calls and escalates Product/Owner calls to Mark).
 
 ## 5. Handoff to Architect (Ready for Stage 4)
 
